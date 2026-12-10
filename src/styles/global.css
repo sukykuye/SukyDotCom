@@ -1,0 +1,119 @@
+:root {
+  --bg: #fafafa;
+  --card: #ffffff;
+  --fg: #111113;
+  --muted: #5b5d65;
+  --line: #e4e4e7;
+  --accent: #3550d6;
+  --track: #c9cad0;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --space-section: 80px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0a0b;
+  --card: #111113;
+  --fg: #ededef;
+  --muted: #9a9ca3;
+  --line: #222327;
+  --accent: #8ea6ff;
+  --track: #3a3b40;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root.theme-ready body {
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+.section {
+  border-top: 1px solid var(--line);
+  padding: var(--space-section) 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-weight: 500;
+}
+
+.button-primary {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 0 20px;
+  }
+  .card {
+    padding: 24px;
+  }
+  :root {
+    --space-section: 48px;
+  }
+}

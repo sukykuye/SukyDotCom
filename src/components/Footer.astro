@@ -1,0 +1,68 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="page row">
+    <span class="muted">© {year} Suky Kuye</span>
+    <div class="row">
+      <a href="https://github.com/sukykuye" class="muted">
+        GitHub
+      </a>
+      <a href="/contact" class="muted">
+        Send me a message
+      </a>
+      <button type="button" class="toggle" id="theme-toggle">
+        Dark mode
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const button = document.getElementById("theme-toggle");
+  const root = document.documentElement;
+  const label = () => {
+    if (button)
+      button.textContent =
+        root.dataset.theme === "dark" ? "Light mode" : "Dark mode";
+  };
+  label();
+  button?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+    label();
+  });
+</script>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    margin-top: 40px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .row .row {
+    padding: 0;
+  }
+  .toggle {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    cursor: pointer;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import WorkCard from "../../components/WorkCard.astro";
+
+const entries = (await getCollection("work", ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base title="Work" current="work">
+  <section class="intro">
+    <h1>What I've built.</h1>
+    <p class="muted">[One line on the kind of work below.]</p>
+  </section>
+  <div class="grid">
+    {entries.map((entry, index) => (
+      <WorkCard entry={entry} index={index} />
+    ))}
+  </div>
+</Base>
+
+<style>
+  .intro {
+    padding: 96px 0 56px;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(36px, 6vw, 52px);
+    letter-spacing: -1px;
+  }
+  .intro p {
+    margin: 0;
+    font-size: 18px;
+  }
+</style>

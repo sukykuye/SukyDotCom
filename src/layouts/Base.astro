@@ -1,0 +1,47 @@
+---
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+
+const {
+  title = "Suky Kuye",
+  description = "Suky Kuye, backend software engineer.",
+  current,
+} = Astro.props;
+const pageTitle = title === "Suky Kuye" ? title : `${title} · Suky Kuye`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <script is:inline>
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.dataset.theme = theme;
+        requestAnimationFrame(() =>
+          document.documentElement.classList.add("theme-ready"),
+        );
+      })();
+    </script>
+  </head>
+  <body>
+    <Nav current={current} />
+    <main class="page">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

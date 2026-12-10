@@ -1,0 +1,67 @@
+---
+const { current } = Astro.props;
+const links = [
+  { href: "/work", label: "Work", key: "work" },
+  { href: "/about", label: "About", key: "about" },
+];
+---
+
+<header class="site-header">
+  <nav class="page nav" aria-label="Main">
+    <a href="/" class="name">
+      Suky Kuye
+    </a>
+    <div class="links">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={current === link.key ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a href="/contact" class="button button-primary">
+        Let's talk
+      </a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .name {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    color: var(--muted);
+  }
+  .links a[aria-current="page"] {
+    color: var(--fg);
+    border-bottom: 1px solid var(--fg);
+  }
+  .links .button {
+    color: var(--bg);
+    white-space: nowrap;
+  }
+  @media (max-width: 640px) {
+    .nav {
+      height: 60px;
+    }
+    .links {
+      gap: 16px;
+    }
+  }
+</style>
