@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Cloudflare local state
+.wrangler/
+
+# OS and editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.log
