@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="About" current="about">
+  <section class="intro">
+    <h1>Hi, I'm [name].</h1>
+    <p class="lead">[A few short paragraphs about you.]</p>
+  </section>
+  <section class="section">
+    <h2>Outside work</h2>
+    <p class="muted">[Hobbies, travel, sports.]</p>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding: 96px 0 80px;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(36px, 6vw, 52px);
+    letter-spacing: -1px;
+  }
+  .lead {
+    font-size: 18px;
+    max-width: 640px;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 28px;
+  }
+</style>

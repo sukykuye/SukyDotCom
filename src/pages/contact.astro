@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Contact">
+  <section class="intro">
+    <h1>Let's talk.</h1>
+    <p class="muted lead">
+      Have a role or a project in mind? Send me a note and I'll reply by email.
+    </p>
+    <p class="muted">[The contact form arrives with the form Worker.]</p>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding: 96px 0 80px;
+  }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(36px, 6vw, 52px);
+    letter-spacing: -1px;
+  }
+  .lead {
+    font-size: 18px;
+    max-width: 640px;
+  }
+</style>
